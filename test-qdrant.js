@@ -3,9 +3,13 @@ import "dotenv/config";
 
 console.log("Testing QdrantClient with checkCompatibility: false...");
 
+const qdrantUrl = process.env.QDRANT_URL || "https://qdrant-deployment-vsci.onrender.com";
+const apiKey = process.env.QDRANT_API_KEY;
+
 const client = new QdrantClient({ 
-  url: "https://qdrant-deployment-vsci.onrender.com", 
-  port: 443,
+  url: qdrantUrl, 
+  port: qdrantUrl.startsWith("https") ? 443 : 6333,
+  apiKey: apiKey,
   checkCompatibility: false
 });
 

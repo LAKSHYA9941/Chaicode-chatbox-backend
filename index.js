@@ -84,6 +84,6 @@ app.listen(PORT, async () => {
     console.log("✅ Connected to Qdrant:", process.env.QDRANT_URL);
     console.log("   Collections:", collections.collections.map(c => c.name).join(", ") || "None");
   } catch (err) {
-    console.error("❌ Failed to connect to Qdrant:", err.message);
+    console.error("❌ Failed to connect to Qdrant:", err.message,err);
   }
 });

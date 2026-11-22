@@ -13,7 +13,7 @@ marks allocation, and a student-friendly explanation.
 from __future__ import annotations
 
 from enum import Enum
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -142,15 +142,15 @@ class QuestionModel(BaseModel):
         default=None,
         description="Answer options (required for MCQ / ASSERTION_REASON).",
     )
-    correct_answer: str = Field(
-        ...,
+    correct_answer: Optional[str] = Field(
+        default=None,
         description=(
             "The correct answer. For MCQ: the option label (e.g. 'B'). "
             "For TRUE_FALSE: 'True' or 'False'. "
             "For FILL_IN_BLANKS: the word/phrase. "
-            "For SHORT/LONG: model answer text."
+            "For SHORT/LONG: model answer text. "
+            "For CASE_STUDY: may be null if sub-questions have individual answers."
         ),
-        min_length=1,
     )
     marks: float = Field(
         ...,
@@ -182,13 +182,12 @@ class QuestionModel(BaseModel):
             "and CASE_STUDY questions. Each string is one marking step."
         ),
     )
-    explanation: str = Field(
-        ...,
+    explanation: Optional[str] = Field(
+        default=None,
         description=(
             "A clear, student-friendly explanation of why the correct answer "
-            "is correct (and, optionally, why distractors are wrong)."
+            "is correct. For CASE_STUDY: may be null if sub-questions have individual explanations."
         ),
-        min_length=10,
     )
     sub_questions: Optional[List[SubQuestionModel]] = Field(
         default=None,
@@ -202,6 +201,10 @@ class QuestionModel(BaseModel):
         """Enforce type-specific structural rules."""
         qtype = self.question_type
 
+        # Non-case study questions must carry a correct_answer
+        if qtype != QuestionType.CASE_STUDY and not self.correct_answer:
+            raise ValueError(f"{qtype.value} questions must have a correct_answer.")
+
         # MCQ and ASSERTION_REASON must have at least 4 options
         if qtype in (QuestionType.MCQ, QuestionType.ASSERTION_REASON):
             if not self.options or len(self.options) < 4:
@@ -210,8 +213,10 @@ class QuestionModel(BaseModel):
                     f"got {len(self.options) if self.options else 0}."
                 )
 
-        # TRUE_FALSE correct_answer must literally be 'True' or 'False'
+        # TRUE_FALSE correct_answer must be 'True' or 'False' (normalize case)
         if qtype == QuestionType.TRUE_FALSE:
+            if self.correct_answer:
+                self.correct_answer = self.correct_answer.strip().capitalize()
             if self.correct_answer not in ("True", "False"):
                 raise ValueError(
                     f"TRUE_FALSE correct_answer must be 'True' or 'False', "
@@ -234,6 +239,27 @@ class QuestionModel(BaseModel):
                 )
 
         return self
+
+
+# ---------------------------------------------------------------------------
+# Verification Models
+# ---------------------------------------------------------------------------
+
+class VerificationItem(BaseModel):
+    """Validation verdict for a single generated question."""
+    question_number: int = Field(..., description="1-indexed question number.")
+    verdict: Literal["pass", "fail"] = Field(..., description="Verification verdict.")
+    issue: Optional[str] = Field(default="", description="Description of issue if failed.")
+    corrected_answer: Optional[str] = Field(default=None, description="Direct factual correction if available.")
+    corrected_bloom_level: Optional[str] = Field(default=None, description="Corrected Bloom's level if mismatched.")
+
+
+class VerificationInfo(BaseModel):
+    """Audit summary counts for test verification pass."""
+    checked: int = Field(default=0, description="Total questions verified.")
+    corrected: int = Field(default=0, description="Questions corrected in-place.")
+    regenerated: int = Field(default=0, description="Questions regenerated after failing.")
+    dropped: int = Field(default=0, description="Questions dropped after failing repair.")
 
 
 # ---------------------------------------------------------------------------
@@ -278,6 +304,10 @@ class ChapterTestResponse(BaseModel):
         ...,
         description="Ordered list of all test questions.",
         min_length=1,
+    )
+    verification: Optional[VerificationInfo] = Field(
+        default=None,
+        description="Verification audit counts.",
     )
 
     @model_validator(mode="after")

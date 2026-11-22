@@ -10,7 +10,16 @@ from qdrant_client.http import models
 from app.schemas import RagQueryRequest, RagQueryResponse, Source
 
 # Load environment variables
-load_dotenv(find_dotenv(usecwd=True))
+_env_file = find_dotenv(usecwd=True)
+if not _env_file or not os.path.exists(_env_file):
+    _curr = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(5):
+        _target = os.path.join(_curr, ".env")
+        if os.path.exists(_target):
+            _env_file = _target
+            break
+        _curr = os.path.dirname(_curr)
+load_dotenv(_env_file)
 
 # ---------- Configuration ----------
 def get_embedding_model() -> str:
@@ -44,6 +53,7 @@ def get_qdrant_client() -> QdrantClient:
             timeout=60,
             api_key=api_key,
             check_compatibility=False,
+            prefer_grpc=False,
         )
     return _qdrant_client
 

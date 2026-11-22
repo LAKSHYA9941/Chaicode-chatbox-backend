@@ -19,6 +19,7 @@ const url = process.env.QDRANT_URL || "http://localhost:6333";
 export const client = new QdrantClient({
   url,
   port: url.startsWith("https") ? 443 : 6333,
+  apiKey: process.env.QDRANT_API_KEY,
   checkCompatibility: false,
 });
 

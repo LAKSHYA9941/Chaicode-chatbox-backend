@@ -293,13 +293,18 @@ def ingest_md_files(
     )
 
     target_chapter = chapter or course.get("chapter")
-    target_class = class_name or course.get("class_name") or course.get("class")
-    target_subject = subject or course.get("subject")
+    target_class = class_name or course.get("class_name") or course.get("class") or "7"
+    target_subject = subject or course.get("subject") or "Science"
 
     # Normalize file inputs: support directory path, single file, or list
     file_items: List[Any] = []
     if isinstance(files, (str, Path)):
         p = Path(files)
+        if not p.exists():
+            repo_root = Path(__file__).resolve().parent.parent.parent.parent
+            candidate = repo_root / files
+            if candidate.exists():
+                p = candidate
         if p.is_dir():
             file_items = sorted(list(p.glob("*.md")))
         else:
@@ -308,6 +313,11 @@ def ingest_md_files(
         for item in files:
             if isinstance(item, (str, Path)):
                 p = Path(item)
+                if not p.exists():
+                    repo_root = Path(__file__).resolve().parent.parent.parent.parent
+                    candidate = repo_root / item
+                    if candidate.exists():
+                        p = candidate
                 if p.is_dir():
                     file_items.extend(sorted(list(p.glob("*.md"))))
                 else:
@@ -353,8 +363,20 @@ def ingest_md_files(
         processed_files += 1
 
         base_meta = {"courseId": target_course_id, "file": file_name}
-        if target_chapter:
-            base_meta["chapter"] = str(target_chapter)
+        file_chapter = target_chapter
+        if not file_chapter:
+            ch_match = re.search(r"(\d{2,3})\.md$", file_name, re.IGNORECASE)
+            if ch_match:
+                raw_num = ch_match.group(1)
+                if len(raw_num) == 3 and raw_num.startswith("1"):
+                    file_chapter = str(int(raw_num[1:]))
+                else:
+                    file_chapter = str(int(raw_num))
+            elif "ps" in file_name.lower():
+                file_chapter = "prelim"
+
+        if file_chapter:
+            base_meta["chapter"] = str(file_chapter)
         if target_class:
             base_meta["class"] = str(target_class)
             base_meta["class_name"] = str(target_class)
@@ -549,8 +571,8 @@ if __name__ == "__main__":
         help="Overlap characters for recursive chunking",
     )
     parser.add_argument("--chapter", type=str, default=None, help="Chapter metadata")
-    parser.add_argument("--class-name", "--class", dest="class_name", type=str, default=None, help="Class metadata (e.g. 7)")
-    parser.add_argument("--subject", type=str, default=None, help="Subject metadata")
+    parser.add_argument("--class-name", "--class", dest="class_name", type=str, default="7", help="Class metadata (e.g. 7)")
+    parser.add_argument("--subject", type=str, default="Science", help="Subject metadata")
 
     args = parser.parse_args()
     target_files = args.file if args.file else args.dir
