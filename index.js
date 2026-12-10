@@ -11,6 +11,7 @@ import voiceRoutes from "./routes/voiceRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import courseRoutes from "./routes/courseRoutes.js";
 import healthRoutes from "./routes/healthRoutes.js";
+import testRoutes from "./routes/testRoutes.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import connectDB from "./DB/index.js";
 import { Course } from "./models/Course.model.js";
@@ -68,6 +69,7 @@ app.use("/api/voice", voiceRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/health", healthRoutes);
+app.use("/api/tests", testRoutes);
 
 app.get("/", (req, res) => res.send("Hello World!"));
 

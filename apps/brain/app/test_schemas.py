@@ -262,6 +262,25 @@ class VerificationInfo(BaseModel):
     dropped: int = Field(default=0, description="Questions dropped after failing repair.")
 
 
+class TestLatencyBreakdown(BaseModel):
+    """Latency breakdown in milliseconds across generation phases."""
+    fetch: int = 0
+    generate: int = 0
+    verify: int = 0
+    repair: int = 0
+    total: int = 0
+
+
+class TestMetaInfo(BaseModel):
+    """Execution metadata including provider, model, fallbacks, and latencies."""
+    generator_provider: str = Field(..., description="Provider used for generation, e.g. 'gemini' or 'groq'.")
+    generator_model: str = Field(..., description="Model name used for generation.")
+    verifier_provider: str = Field(..., description="Provider used for verification.")
+    verifier_model: str = Field(..., description="Model name used for verification.")
+    degraded: bool = Field(default=False, description="True if any provider fallback or prompt truncation occurred.")
+    latency_ms: TestLatencyBreakdown = Field(default_factory=TestLatencyBreakdown)
+
+
 # ---------------------------------------------------------------------------
 # Top-level Response
 # ---------------------------------------------------------------------------
@@ -308,6 +327,10 @@ class ChapterTestResponse(BaseModel):
     verification: Optional[VerificationInfo] = Field(
         default=None,
         description="Verification audit counts.",
+    )
+    meta: Optional[TestMetaInfo] = Field(
+        default=None,
+        description="Execution metadata including provider, model, degradation status, and latencies.",
     )
 
     @model_validator(mode="after")

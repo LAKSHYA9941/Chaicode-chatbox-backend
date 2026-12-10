@@ -1,0 +1,1219 @@
+{
+  "timestamp": "2026-12-07T18:06:54Z",
+  "threshold": 0.65,
+  "total_items": 33,
+  "variants": {
+    "A_baseline": {
+      "q26_q30_confidence": {
+        "q26": 0.6922,
+        "q27": 0.6164,
+        "q28": 0.5959,
+        "q29": 0.6559,
+        "q30": 0.7057
+      },
+      "min_in_scope": 0.5959,
+      "min_in_scope_id": "q28",
+      "max_out_of_scope": 0.6091,
+      "max_out_of_scope_id": "q22",
+      "gap": -0.0132,
+      "false_refusals_count": 2,
+      "false_refusal_ids": [
+        "q27",
+        "q28"
+      ],
+      "oos_leaks_count": 0,
+      "oos_leak_ids": []
+    },
+    "B_normalized": {
+      "q26_q30_confidence": {
+        "q26": 0.816,
+        "q27": 0.8224,
+        "q28": 0.7721,
+        "q29": 0.7738,
+        "q30": 0.8468
+      },
+      "min_in_scope": 0.6872,
+      "min_in_scope_id": "q3",
+      "max_out_of_scope": 0.6091,
+      "max_out_of_scope_id": "q22",
+      "gap": 0.0781,
+      "false_refusals_count": 0,
+      "false_refusal_ids": [],
+      "oos_leaks_count": 0,
+      "oos_leak_ids": []
+    },
+    "C_orig_search_query": {
+      "q26_q30_confidence": {
+        "q26": 0.6922,
+        "q27": 0.6164,
+        "q28": 0.5959,
+        "q29": 0.6559,
+        "q30": 0.7057
+      },
+      "min_in_scope": 0.5959,
+      "min_in_scope_id": "q28",
+      "max_out_of_scope": 0.6091,
+      "max_out_of_scope_id": "q22",
+      "gap": -0.0132,
+      "false_refusals_count": 2,
+      "false_refusal_ids": [
+        "q27",
+        "q28"
+      ],
+      "oos_leaks_count": 0,
+      "oos_leak_ids": []
+    },
+    "D_norm_search_query": {
+      "q26_q30_confidence": {
+        "q26": 0.816,
+        "q27": 0.8224,
+        "q28": 0.7721,
+        "q29": 0.7738,
+        "q30": 0.8468
+      },
+      "min_in_scope": 0.6872,
+      "min_in_scope_id": "q3",
+      "max_out_of_scope": 0.6091,
+      "max_out_of_scope_id": "q22",
+      "gap": 0.0781,
+      "false_refusals_count": 0,
+      "false_refusal_ids": [],
+      "oos_leaks_count": 0,
+      "oos_leak_ids": []
+    }
+  },
+  "items": [
+    {
+      "id": "q1",
+      "type": "in_scope",
+      "expected_chapter": "2",
+      "question": "What happens when blue litmus paper is dipped in an acidic solution?",
+      "normalized_query": "What happens when blue litmus paper is dipped in an acidic solution?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.8011,
+        "chapters": [
+          "2"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.8011,
+        "chapters": [
+          "2"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.8011,
+        "chapters": [
+          "2"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.8011,
+        "chapters": [
+          "2"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "type": "in_scope",
+      "expected_chapter": "2",
+      "question": "How does turmeric paste react when exposed to a basic substance like soap solution?",
+      "normalized_query": "How does turmeric paste react when exposed to a basic substance like soap solution?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7139,
+        "chapters": [
+          "2"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7139,
+        "chapters": [
+          "2"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7139,
+        "chapters": [
+          "2"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7139,
+        "chapters": [
+          "2"
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "type": "in_scope",
+      "expected_chapter": "2",
+      "question": "What is neutralization and what products are formed during this reaction?",
+      "normalized_query": "What is neutralization and what products are formed during this reaction?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.6872,
+        "chapters": [
+          "2",
+          "5"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.6872,
+        "chapters": [
+          "2",
+          "5"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.6872,
+        "chapters": [
+          "2",
+          "5"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.6872,
+        "chapters": [
+          "2",
+          "5"
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "type": "in_scope",
+      "expected_chapter": "3",
+      "question": "What is the function of an electric switch in a circuit?",
+      "normalized_query": "What is the function of an electric switch in a circuit?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7461,
+        "chapters": [
+          "3"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7461,
+        "chapters": [
+          "3"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7461,
+        "chapters": [
+          "3"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7461,
+        "chapters": [
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "q5",
+      "type": "in_scope",
+      "expected_chapter": "3",
+      "question": "Differentiate between electrical conductors and insulators with one example each.",
+      "normalized_query": "Differentiate between electrical conductors and insulators with one example each.",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.8305,
+        "chapters": [
+          "3"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.8305,
+        "chapters": [
+          "3"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.8305,
+        "chapters": [
+          "3"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.8305,
+        "chapters": [
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "q6",
+      "type": "in_scope",
+      "expected_chapter": "4",
+      "question": "Define malleability and name one metal that shows high malleability.",
+      "normalized_query": "Define malleability and name one metal that shows high malleability.",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7701,
+        "chapters": [
+          "4"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7701,
+        "chapters": [
+          "4"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7701,
+        "chapters": [
+          "4"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7701,
+        "chapters": [
+          "4"
+        ]
+      }
+    },
+    {
+      "id": "q7",
+      "type": "in_scope",
+      "expected_chapter": "4",
+      "question": "Why are cooking utensils made of metals whereas their handles are made of plastic or wood?",
+      "normalized_query": "Why are cooking utensils made of metals whereas their handles are made of plastic or wood?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7481,
+        "chapters": [
+          "4",
+          "7"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7481,
+        "chapters": [
+          "4",
+          "7"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7481,
+        "chapters": [
+          "4",
+          "7"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7481,
+        "chapters": [
+          "4",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "q8",
+      "type": "in_scope",
+      "expected_chapter": "5",
+      "question": "Explain why tearing of paper is a physical change while burning of paper is a chemical change.",
+      "normalized_query": "Explain why tearing of paper is a physical change while burning of paper is a chemical change.",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7448,
+        "chapters": [
+          "5"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7448,
+        "chapters": [
+          "5"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7448,
+        "chapters": [
+          "5"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7448,
+        "chapters": [
+          "5"
+        ]
+      }
+    },
+    {
+      "id": "q9",
+      "type": "in_scope",
+      "expected_chapter": "5",
+      "question": "What conditions are necessary for the rusting of iron?",
+      "normalized_query": "What conditions are necessary for the rusting of iron?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7841,
+        "chapters": [
+          "4",
+          "5"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7841,
+        "chapters": [
+          "4",
+          "5"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7841,
+        "chapters": [
+          "4",
+          "5"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7841,
+        "chapters": [
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "type": "in_scope",
+      "expected_chapter": "7",
+      "question": "What is conduction of heat and in which state of matter does it primarily occur?",
+      "normalized_query": "What is conduction of heat and in which state of matter does it primarily occur?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7629,
+        "chapters": [
+          "7"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7629,
+        "chapters": [
+          "7"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7629,
+        "chapters": [
+          "7"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7629,
+        "chapters": [
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "q11",
+      "type": "in_scope",
+      "expected_chapter": "7",
+      "question": "How does convection differ from radiation in heat transfer?",
+      "normalized_query": "How does convection differ from radiation in heat transfer?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7768,
+        "chapters": [
+          "7"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7768,
+        "chapters": [
+          "7"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7768,
+        "chapters": [
+          "7"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7768,
+        "chapters": [
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "q12",
+      "type": "in_scope",
+      "expected_chapter": "8",
+      "question": "What is the time period of a simple pendulum and what determines it?",
+      "normalized_query": "What is the time period of a simple pendulum and what determines it?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.8116,
+        "chapters": [
+          "8"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.8116,
+        "chapters": [
+          "8"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.8116,
+        "chapters": [
+          "8"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.8116,
+        "chapters": [
+          "8"
+        ]
+      }
+    },
+    {
+      "id": "q13",
+      "type": "in_scope",
+      "expected_chapter": "8",
+      "question": "How is the speed of an object calculated from distance and time?",
+      "normalized_query": "How is the speed of an object calculated from distance and time?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.8275,
+        "chapters": [
+          "8"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.8275,
+        "chapters": [
+          "8"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.8275,
+        "chapters": [
+          "8"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.8275,
+        "chapters": [
+          "8"
+        ]
+      }
+    },
+    {
+      "id": "q14",
+      "type": "in_scope",
+      "expected_chapter": "9",
+      "question": "Describe the role of hydrochloric acid in the human stomach.",
+      "normalized_query": "Describe the role of hydrochloric acid in the human stomach.",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7074,
+        "chapters": [
+          "9"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7074,
+        "chapters": [
+          "9"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7074,
+        "chapters": [
+          "9"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7074,
+        "chapters": [
+          "9"
+        ]
+      }
+    },
+    {
+      "id": "q15",
+      "type": "in_scope",
+      "expected_chapter": "9",
+      "question": "What is the main function of the large intestine in human digestion?",
+      "normalized_query": "What is the main function of the large intestine in human digestion?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.785,
+        "chapters": [
+          "9"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.785,
+        "chapters": [
+          "9"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.785,
+        "chapters": [
+          "9"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.785,
+        "chapters": [
+          "9"
+        ]
+      }
+    },
+    {
+      "id": "q16",
+      "type": "in_scope",
+      "expected_chapter": "10",
+      "question": "How do plants transport water from roots to leaves?",
+      "normalized_query": "How do plants transport water from roots to leaves?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.8309,
+        "chapters": [
+          "10"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.8309,
+        "chapters": [
+          "10"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.8309,
+        "chapters": [
+          "10"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.8309,
+        "chapters": [
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "q17",
+      "type": "in_scope",
+      "expected_chapter": "10",
+      "question": "What is the difference between xylem and phloem in plants?",
+      "normalized_query": "What is the difference between xylem and phloem in plants?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7233,
+        "chapters": [
+          "10"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7233,
+        "chapters": [
+          "10"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7233,
+        "chapters": [
+          "10"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7233,
+        "chapters": [
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "q18",
+      "type": "in_scope",
+      "expected_chapter": "11",
+      "question": "State the law of reflection regarding incident angle and reflected angle.",
+      "normalized_query": "State the law of reflection regarding incident angle and reflected angle.",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.6977,
+        "chapters": [
+          "11"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.6977,
+        "chapters": [
+          "11"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.6977,
+        "chapters": [
+          "11"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.6977,
+        "chapters": [
+          "11"
+        ]
+      }
+    },
+    {
+      "id": "q19",
+      "type": "in_scope",
+      "expected_chapter": "11",
+      "question": "What are the characteristics of an image formed by a plane mirror?",
+      "normalized_query": "What are the characteristics of an image formed by a plane mirror?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.7542,
+        "chapters": [
+          "11"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7542,
+        "chapters": [
+          "11"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7542,
+        "chapters": [
+          "11"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7542,
+        "chapters": [
+          "11"
+        ]
+      }
+    },
+    {
+      "id": "q20",
+      "type": "in_scope",
+      "expected_chapter": "12",
+      "question": "Why does the moon appear in different phases throughout a month?",
+      "normalized_query": "Why does the moon appear in different phases throughout a month?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.6992,
+        "chapters": [
+          "12"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.6992,
+        "chapters": [
+          "12"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.6992,
+        "chapters": [
+          "12"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.6992,
+        "chapters": [
+          "12"
+        ]
+      }
+    },
+    {
+      "id": "q21",
+      "type": "out_of_scope",
+      "expected_chapter": "None",
+      "question": "How does Docker containerization differ from a Virtual Machine hypervisor?",
+      "normalized_query": "How does Docker containerization differ from a Virtual Machine hypervisor?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.5114,
+        "chapters": [
+          "5",
+          "10",
+          "7"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.5114,
+        "chapters": [
+          "5",
+          "10",
+          "7"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.5114,
+        "chapters": [
+          "5",
+          "10",
+          "7"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.5114,
+        "chapters": [
+          "5",
+          "10",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "q22",
+      "type": "out_of_scope",
+      "expected_chapter": "None",
+      "question": "Explain the concept of marginal utility in microeconomic consumer theory.",
+      "normalized_query": "Explain the concept of marginal utility in microeconomic consumer theory.",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.6091,
+        "chapters": [
+          "9"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.6091,
+        "chapters": [
+          "9"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.6091,
+        "chapters": [
+          "9"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.6091,
+        "chapters": [
+          "9"
+        ]
+      }
+    },
+    {
+      "id": "q23",
+      "type": "out_of_scope",
+      "expected_chapter": "None",
+      "question": "What is the mechanism of electrophilic aromatic substitution in Benzene rings?",
+      "normalized_query": "What is the mechanism of electrophilic aromatic substitution in Benzene rings?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.5883,
+        "chapters": [
+          "5",
+          "2",
+          "11"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.5883,
+        "chapters": [
+          "5",
+          "2",
+          "11"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.5883,
+        "chapters": [
+          "5",
+          "2",
+          "11"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.5883,
+        "chapters": [
+          "5",
+          "2",
+          "11"
+        ]
+      }
+    },
+    {
+      "id": "q24",
+      "type": "out_of_scope",
+      "expected_chapter": "None",
+      "question": "How does Kubernetes schedule pods across worker nodes using affinity rules?",
+      "normalized_query": "How does Kubernetes schedule pods across worker nodes using affinity rules?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.5234,
+        "chapters": [
+          "7",
+          "10",
+          "3"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.5234,
+        "chapters": [
+          "7",
+          "10",
+          "3"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.5234,
+        "chapters": [
+          "7",
+          "10",
+          "3"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.5234,
+        "chapters": [
+          "7",
+          "10",
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "type": "out_of_scope",
+      "expected_chapter": "None",
+      "question": "What is quantum entanglement and how does the Bell inequality test it?",
+      "normalized_query": "What is quantum entanglement and how does the Bell inequality test it?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.5681,
+        "chapters": [
+          "8",
+          "2",
+          "3"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.5681,
+        "chapters": [
+          "8",
+          "2",
+          "3"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.5681,
+        "chapters": [
+          "8",
+          "2",
+          "3"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.5681,
+        "chapters": [
+          "8",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "q26",
+      "type": "in_scope",
+      "expected_chapter": "2",
+      "question": "agar lemon juice me blue litmus papper dale to kya color chnage hoga?",
+      "normalized_query": "If blue litmus paper is placed in lemon juice, what color change will it undergo?",
+      "normalization": "applied",
+      "A_baseline": {
+        "confidence": 0.6922,
+        "chapters": [
+          "2"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.816,
+        "chapters": [
+          "2"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.6922,
+        "chapters": [
+          "2"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.816,
+        "chapters": [
+          "2"
+        ]
+      }
+    },
+    {
+      "id": "q27",
+      "type": "in_scope",
+      "expected_chapter": "8",
+      "question": "simple pendulam ka time peroid kaise nikalte h? oscilations kya hoti h?",
+      "normalized_query": "How do we calculate the time period of a simple pendulum? What are oscillations?",
+      "normalization": "applied",
+      "A_baseline": {
+        "confidence": 0.6164,
+        "chapters": [
+          "8",
+          "7"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.8224,
+        "chapters": [
+          "8"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.6164,
+        "chapters": [
+          "8",
+          "7"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.8224,
+        "chapters": [
+          "8"
+        ]
+      }
+    },
+    {
+      "id": "q28",
+      "type": "in_scope",
+      "expected_chapter": "7",
+      "question": "sea breze aur land breze me kya diffrence hai? din me thandi hawa kaha se aati h?",
+      "normalized_query": "What is the difference between a sea breeze and a land breeze, and where does the cool air come from during the day?",
+      "normalization": "applied",
+      "A_baseline": {
+        "confidence": 0.5959,
+        "chapters": [
+          "7",
+          "11"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7721,
+        "chapters": [
+          "7"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.5959,
+        "chapters": [
+          "7",
+          "11"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7721,
+        "chapters": [
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "q29",
+      "type": "in_scope",
+      "expected_chapter": "4",
+      "question": "iron pe rusting kyu hoti h aur galvanisation se kaise rok skte h?",
+      "normalized_query": "Why does rusting occur on iron, and how can galvanization prevent it?",
+      "normalization": "applied",
+      "A_baseline": {
+        "confidence": 0.6559,
+        "chapters": [
+          "4",
+          "5"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.7738,
+        "chapters": [
+          "4",
+          "5"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.6559,
+        "chapters": [
+          "4",
+          "5"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.7738,
+        "chapters": [
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "id": "q30",
+      "type": "in_scope",
+      "expected_chapter": "10",
+      "question": "plants apna khana kaise bnate h? photosynthesiss ke liye kya chahie?",
+      "normalized_query": "How do plants make their food, and what is required for photosynthesis?",
+      "normalization": "applied",
+      "A_baseline": {
+        "confidence": 0.7057,
+        "chapters": [
+          "10"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.8468,
+        "chapters": [
+          "10"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.7057,
+        "chapters": [
+          "10"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.8468,
+        "chapters": [
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "q31",
+      "type": "out_of_scope",
+      "expected_chapter": "None",
+      "question": "How do React hooks like useEffect and useState manage component lifecycle?",
+      "normalized_query": "How do React hooks like useEffect and useState manage component lifecycle?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.5184,
+        "chapters": [
+          "2",
+          "5"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.5184,
+        "chapters": [
+          "2",
+          "5"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.5184,
+        "chapters": [
+          "2",
+          "5"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.5184,
+        "chapters": [
+          "2",
+          "5"
+        ]
+      }
+    },
+    {
+      "id": "q32",
+      "type": "out_of_scope",
+      "expected_chapter": "None",
+      "question": "What is the capital of France and why is the Eiffel Tower famous?",
+      "normalized_query": "What is the capital of France and why is the Eiffel Tower famous?",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.5625,
+        "chapters": [
+          "12",
+          "11",
+          "7"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.5625,
+        "chapters": [
+          "12",
+          "11",
+          "7"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.5625,
+        "chapters": [
+          "12",
+          "11",
+          "7"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.5625,
+        "chapters": [
+          "12",
+          "11",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "q33",
+      "type": "out_of_scope",
+      "expected_chapter": "None",
+      "question": "Explain SQL inner join versus left outer join with database examples.",
+      "normalized_query": "Explain SQL inner join versus left outer join with database examples.",
+      "normalization": "skipped",
+      "A_baseline": {
+        "confidence": 0.6016,
+        "chapters": [
+          "10",
+          "2",
+          "5",
+          "11"
+        ]
+      },
+      "B_normalized": {
+        "confidence": 0.6016,
+        "chapters": [
+          "10",
+          "2",
+          "5",
+          "11"
+        ]
+      },
+      "C_orig_search_query": {
+        "confidence": 0.6016,
+        "chapters": [
+          "10",
+          "2",
+          "5",
+          "11"
+        ]
+      },
+      "D_norm_search_query": {
+        "confidence": 0.6016,
+        "chapters": [
+          "10",
+          "2",
+          "5",
+          "11"
+        ]
+      }
+    }
+  ]
+}

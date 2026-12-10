@@ -9,6 +9,7 @@ class RagQueryRequest(BaseModel):
     model: Optional[str] = None
     class_filter: Optional[str] = None
     subject_filter: Optional[str] = None
+    system_prompt: Optional[str] = None
 
 class Source(BaseModel):
     chunk_text: str
