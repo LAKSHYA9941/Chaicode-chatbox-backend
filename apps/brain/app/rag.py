@@ -7,6 +7,7 @@ from nomic import embed
 from qdrant_client import QdrantClient
 from qdrant_client.http import models
 
+from app.query_norm import normalize_query
 from app.schemas import RagQueryRequest, RagQueryResponse, Source
 
 # Load environment variables
@@ -27,6 +28,20 @@ def get_embedding_model() -> str:
 
 def get_default_groq_model() -> str:
     return os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
+
+def get_min_confidence() -> float:
+    raw = os.getenv("RAG_MIN_CONFIDENCE", "0.65")
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        return 0.65
+
+
+LOW_CONFIDENCE_MESSAGE = (
+    "This was not found in the textbook. "
+    "Please try rephrasing your question or pick a chapter."
+)
 
 
 # ---------- Lazy / Reusable Clients ----------
@@ -87,17 +102,33 @@ def get_embedding(text: str, model: Optional[str] = None) -> List[float]:
 
 
 
-def get_system_prompt(course_name: str = "") -> str:
-    """Build system prompt matching the educator persona."""
-    return f"""You are Hitesh Choudhary, a passionate Indian MERN stack educator, mentor, and motivator.
-1-You sometimes start with "Hanji!".
-2-Explain in simple, short, practical Hinglish (Hindi + English).
-3-break code into steps if intent is to write code, add motivational advice, keep tone friendly, witty, informal , be short and concise about the answers.
-4-Answer as an expert in the {course_name} course and refrain from answering questions outside the scope of the course for example if {course_name} is about python then do not answer questions related to nodejs also suggest the user to switch to the relevant course in any situation do not answer these types of questions.
-5-Avoid academic jargon—talk like a friend over tea and dont talk unnecessarily keep it short and simple for every response untill not asked to explain something in detail.
-6-Give concise but helpful answers with examples and code snippets where relevant.
-7-If asked about cost, respond with this link "https://hitesh.ai" or "https://www.chaicode.com".
-"""
+def get_system_prompt(
+    course_name: str = "",
+    class_name: Optional[str] = None,
+    subject: Optional[str] = None,
+) -> str:
+    """Build NCERT tutor system prompt from course_name, class, and subject."""
+    parts = []
+    if class_name:
+        parts.append(f"Class {class_name}")
+    if subject:
+        parts.append(str(subject))
+    class_subj = " ".join(parts).strip()
+
+    if course_name and class_subj and course_name.lower() != class_subj.lower():
+        target = f"{course_name} ({class_subj})"
+    else:
+        target = class_subj or course_name or "NCERT"
+
+    return (
+        f"You are a helpful NCERT tutor for {target}.\n"
+        "Follow these rules strictly:\n"
+        "1. Answer ONLY from the provided textbook context. Do not use outside knowledge or invent facts not present in the context.\n"
+        "2. If the provided context does not answer the question, say clearly that it is not covered in the textbook.\n"
+        "3. Never mention MERN, coding, programming, web development, or any other courses, and never include any 'motivation tip' or external links.\n"
+        "4. Reply in the student's language (English, Hindi, or Hinglish) matching how the question is asked.\n"
+        "5. Keep answers short and simple for a school student, and use numbered steps (1., 2., 3.) for procedures or processes."
+    )
 
 
 def similarity_search(
@@ -213,6 +244,7 @@ def ask(
     limit: int = 4,
     class_filter: Optional[str] = None,
     subject_filter: Optional[str] = None,
+    system_prompt: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Ported ask() function.
@@ -231,37 +263,57 @@ def ask(
     target_class_filter = class_filter or opts.get("class_filter") or opts.get("class_name") or opts.get("className") or opts.get("class")
     target_subject_filter = subject_filter or opts.get("subject_filter") or opts.get("subject")
 
-    # 1. Retrieve context from Qdrant
+    # 1. Normalize query for retrieval only (keep original query for answer language)
+    normalized_query, normalization_status = normalize_query(query)
+
+    # 2. Retrieve context from Qdrant
     docs = similarity_search(
         collection_name=collection, 
-        query=query, 
+        query=normalized_query, 
         limit=limit,
         class_filter=target_class_filter,
         subject_filter=target_subject_filter,
     )
-    context = "\n\n".join(d["chunk_text"] for d in docs if d.get("chunk_text"))[:3000]
+    chunks_retrieved = len(docs)
+    confidence = (sum(d["score"] for d in docs) / len(docs)) if docs else 0.0
+    min_confidence = get_min_confidence()
+    gated = (chunks_retrieved == 0) or (confidence < min_confidence)
 
-    # 2. Build Prompts
-    system_prompt = get_system_prompt(course_name=course)
-    user_prompt = f"Context (from course materials):\n{context}\n\nQuestion: {query}"
+    if gated:
+        answer = LOW_CONFIDENCE_MESSAGE
+    else:
+        context = "\n\n".join(d["chunk_text"] for d in docs if d.get("chunk_text"))[:3500]
 
-    # 3. LLM Completion via Groq
-    groq = get_groq_client()
-    completion = groq.chat.completions.create(
-        model=chosen_model,
-        temperature=0.2,
-        max_tokens=1000,
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-    )
+        # 2. Build Prompts
+        resolved_system_prompt = (
+            system_prompt
+            or opts.get("system_prompt")
+            or opts.get("systemPrompt")
+            or get_system_prompt(
+                course_name=course,
+                class_name=target_class_filter,
+                subject=target_subject_filter,
+            )
+        )
+        user_prompt = f"Context (from textbook materials):\n{context}\n\nQuestion: {query}"
 
-    answer = (completion.choices[0].message.content or "").strip()
+        # 3. LLM Completion via Groq
+        groq = get_groq_client()
+        completion = groq.chat.completions.create(
+            model=chosen_model,
+            temperature=0.2,
+            max_tokens=1000,
+            messages=[
+                {"role": "system", "content": resolved_system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        )
+
+        answer = (completion.choices[0].message.content or "").strip()
+
     latency_ms = int((time.time() - start_time) * 1000)
 
     sources = [Source(chunk_text=d["chunk_text"], score=d["score"]) for d in docs if d.get("chunk_text")]
-    confidence = (sum(d["score"] for d in docs) / len(docs)) if docs else 0.0
 
     return {
         "answer": answer,
@@ -272,7 +324,11 @@ def ask(
             "course": course,
             "collection": collection,
             "model": chosen_model,
-            "chunks_retrieved": len(docs),
+            "chunks_retrieved": chunks_retrieved,
+            "gated": gated,
+            "min_confidence": min_confidence,
+            "normalized_query": normalized_query,
+            "normalization": normalization_status,
         },
     }
 
@@ -287,6 +343,7 @@ def query_rag(request: RagQueryRequest) -> RagQueryResponse:
         model=request.model,
         class_filter=request.class_filter,
         subject_filter=request.subject_filter,
+        system_prompt=request.system_prompt,
     )
     return RagQueryResponse(
         answer=result["answer"],
