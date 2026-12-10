@@ -1,0 +1,1214 @@
+{
+  "timestamp": "2026-12-03T08:14:15Z",
+  "total_items": 33,
+  "in_scope_items": 25,
+  "out_of_scope_items": 8,
+  "confidence_threshold": 0.65,
+  "judge_model": "qwen/qwen3.8-27b",
+  "answer_model": "openai/gpt-oss-120b",
+  "reused_answers": 0,
+  "metrics": {
+    "total_items": 33,
+    "in_scope_items": 25,
+    "out_of_scope_items": 8,
+    "retrieval_hit_rate": 1.0,
+    "retrieval_hits": "25/25",
+    "retrieval_hit_rate_top1": 0.96,
+    "retrieval_hits_top1": "24/25",
+    "avg_answer_correctness": 0.8652,
+    "judged_in_scope_items": 23,
+    "unjudged_items": 0,
+    "gated_in_scope_items": 2,
+    "faithfulness_rate": 0.913,
+    "faithful_answers": "21/23",
+    "total_unsupported_claims": 2,
+    "false_refusal_rate": 0.08,
+    "false_refusal_ids": [
+      "q27",
+      "q28"
+    ],
+    "oos_pass_rate": 1.0,
+    "oos_passes": "8/8"
+  },
+  "by_split": {
+    "dev": {
+      "total_items": 17,
+      "in_scope_items": 13,
+      "out_of_scope_items": 4,
+      "retrieval_hit_rate": 1.0,
+      "retrieval_hits": "13/13",
+      "retrieval_hit_rate_top1": 0.9231,
+      "retrieval_hits_top1": "12/13",
+      "avg_answer_correctness": 1.0,
+      "judged_in_scope_items": 12,
+      "unjudged_items": 0,
+      "gated_in_scope_items": 1,
+      "faithfulness_rate": 1.0,
+      "faithful_answers": "12/12",
+      "total_unsupported_claims": 0,
+      "false_refusal_rate": 0.0769,
+      "false_refusal_ids": [
+        "q28"
+      ],
+      "oos_pass_rate": 1.0,
+      "oos_passes": "4/4"
+    },
+    "test": {
+      "total_items": 16,
+      "in_scope_items": 12,
+      "out_of_scope_items": 4,
+      "retrieval_hit_rate": 1.0,
+      "retrieval_hits": "12/12",
+      "retrieval_hit_rate_top1": 1.0,
+      "retrieval_hits_top1": "12/12",
+      "avg_answer_correctness": 0.7182,
+      "judged_in_scope_items": 11,
+      "unjudged_items": 0,
+      "gated_in_scope_items": 1,
+      "faithfulness_rate": 0.8182,
+      "faithful_answers": "9/11",
+      "total_unsupported_claims": 2,
+      "false_refusal_rate": 0.0833,
+      "false_refusal_ids": [
+        "q27"
+      ],
+      "oos_pass_rate": 1.0,
+      "oos_passes": "4/4"
+    }
+  },
+  "split_ids": {
+    "dev": {
+      "in_scope": [
+        "q1",
+        "q3",
+        "q5",
+        "q7",
+        "q9",
+        "q11",
+        "q13",
+        "q15",
+        "q17",
+        "q19",
+        "q26",
+        "q28",
+        "q30"
+      ],
+      "out_of_scope": [
+        "q21",
+        "q23",
+        "q25",
+        "q32"
+      ]
+    },
+    "test": {
+      "in_scope": [
+        "q2",
+        "q4",
+        "q6",
+        "q8",
+        "q10",
+        "q12",
+        "q14",
+        "q16",
+        "q18",
+        "q20",
+        "q27",
+        "q29"
+      ],
+      "out_of_scope": [
+        "q22",
+        "q24",
+        "q31",
+        "q33"
+      ]
+    }
+  },
+  "threshold_tuning": {
+    "tuned_on": "dev",
+    "objective": "max balanced accuracy (in-scope answered rate vs out-of-scope gated rate) on dev; dev ties go to the higher threshold",
+    "dev_items": 17,
+    "test_items": 16,
+    "dev_sweep": [
+      {
+        "threshold": 0.35,
+        "in_scope_answer_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "false_refusal_ids": [],
+        "oos_pass_rate": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "threshold": 0.4,
+        "in_scope_answer_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "false_refusal_ids": [],
+        "oos_pass_rate": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "threshold": 0.45,
+        "in_scope_answer_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "false_refusal_ids": [],
+        "oos_pass_rate": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "threshold": 0.5,
+        "in_scope_answer_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "false_refusal_ids": [],
+        "oos_pass_rate": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "threshold": 0.55,
+        "in_scope_answer_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "false_refusal_ids": [],
+        "oos_pass_rate": 0.25,
+        "balanced_accuracy": 0.625
+      },
+      {
+        "threshold": 0.6,
+        "in_scope_answer_rate": 0.9231,
+        "false_refusal_rate": 0.0769,
+        "false_refusal_ids": [
+          "q28"
+        ],
+        "oos_pass_rate": 1.0,
+        "balanced_accuracy": 0.9615
+      },
+      {
+        "threshold": 0.65,
+        "in_scope_answer_rate": 0.9231,
+        "false_refusal_rate": 0.0769,
+        "false_refusal_ids": [
+          "q28"
+        ],
+        "oos_pass_rate": 1.0,
+        "balanced_accuracy": 0.9615
+      },
+      {
+        "threshold": 0.7,
+        "in_scope_answer_rate": 0.7692,
+        "false_refusal_rate": 0.2308,
+        "false_refusal_ids": [
+          "q3",
+          "q26",
+          "q28"
+        ],
+        "oos_pass_rate": 1.0,
+        "balanced_accuracy": 0.8846
+      },
+      {
+        "threshold": 0.75,
+        "in_scope_answer_rate": 0.5385,
+        "false_refusal_rate": 0.4615,
+        "false_refusal_ids": [
+          "q3",
+          "q7",
+          "q17",
+          "q26",
+          "q28",
+          "q30"
+        ],
+        "oos_pass_rate": 1.0,
+        "balanced_accuracy": 0.7692
+      },
+      {
+        "threshold": 0.8,
+        "in_scope_answer_rate": 0.2308,
+        "false_refusal_rate": 0.7692,
+        "false_refusal_ids": [
+          "q3",
+          "q7",
+          "q9",
+          "q11",
+          "q15",
+          "q17",
+          "q19",
+          "q26",
+          "q28",
+          "q30"
+        ],
+        "oos_pass_rate": 1.0,
+        "balanced_accuracy": 0.6154
+      },
+      {
+        "threshold": 0.85,
+        "in_scope_answer_rate": 0.0,
+        "false_refusal_rate": 1.0,
+        "false_refusal_ids": [
+          "q1",
+          "q3",
+          "q5",
+          "q7",
+          "q9",
+          "q11",
+          "q13",
+          "q15",
+          "q17",
+          "q19",
+          "q26",
+          "q28",
+          "q30"
+        ],
+        "oos_pass_rate": 1.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "threshold": 0.9,
+        "in_scope_answer_rate": 0.0,
+        "false_refusal_rate": 1.0,
+        "false_refusal_ids": [
+          "q1",
+          "q3",
+          "q5",
+          "q7",
+          "q9",
+          "q11",
+          "q13",
+          "q15",
+          "q17",
+          "q19",
+          "q26",
+          "q28",
+          "q30"
+        ],
+        "oos_pass_rate": 1.0,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "threshold": 0.95,
+        "in_scope_answer_rate": 0.0,
+        "false_refusal_rate": 1.0,
+        "false_refusal_ids": [
+          "q1",
+          "q3",
+          "q5",
+          "q7",
+          "q9",
+          "q11",
+          "q13",
+          "q15",
+          "q17",
+          "q19",
+          "q26",
+          "q28",
+          "q30"
+        ],
+        "oos_pass_rate": 1.0,
+        "balanced_accuracy": 0.5
+      }
+    ],
+    "best_rag_min_confidence": 0.65,
+    "dev_at_best": {
+      "threshold": 0.65,
+      "in_scope_answer_rate": 0.9231,
+      "false_refusal_rate": 0.0769,
+      "false_refusal_ids": [
+        "q28"
+      ],
+      "oos_pass_rate": 1.0,
+      "balanced_accuracy": 0.9615
+    },
+    "test_at_best": {
+      "threshold": 0.65,
+      "in_scope_answer_rate": 0.9167,
+      "false_refusal_rate": 0.0833,
+      "false_refusal_ids": [
+        "q27"
+      ],
+      "oos_pass_rate": 1.0,
+      "balanced_accuracy": 0.9583
+    }
+  },
+  "items": [
+    {
+      "id": "q1",
+      "question": "What happens when blue litmus paper is dipped in an acidic solution?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "2",
+      "expected_answer_points": [
+        "turns red",
+        "acids turn blue litmus red"
+      ],
+      "retrieved_chapters": [
+        "2"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "When blue litmus paper is dipped into an acidic solution, it **turns red**. This colour change indicates that the solution is acidic.",
+      "confidence": 0.80110655,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly states that blue litmus paper turns red in an acidic solution, which aligns with the expected key points and the retrieved textbook content.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q2",
+      "question": "How does turmeric paste react when exposed to a basic substance like soap solution?",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "2",
+      "expected_answer_points": [
+        "turns reddish-brown",
+        "turmeric is a natural indicator for bases"
+      ],
+      "retrieved_chapters": [
+        "2"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "When a drop of a basic substance such as soap solution is placed on turmeric paper, the yellow colour of the turmeric paste changes (it turns a reddish‑orange colour). This colour change shows that the soap solution is basic.",
+      "confidence": 0.7139102,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 0.8,
+      "judge_reason": "The answer correctly identifies the color change to a reddish shade and the basic nature of the substance, though it does not explicitly state that turmeric is a natural indicator.",
+      "unsupported_claims": [
+        "the yellow colour of the turmeric paste changes (it turns a reddish‑orange colour)"
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "What is neutralization and what products are formed during this reaction?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "2",
+      "expected_answer_points": [
+        "reaction between acid and base",
+        "salt and water are produced",
+        "heat is evolved"
+      ],
+      "retrieved_chapters": [
+        "2",
+        "5"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Neutralisation** is the reaction that occurs when an acid and a base are mixed in suitable amounts so that their acidic and basic effects cancel each other.\n\n**Products formed:**  \n1. A **salt**  \n2. **Water**  \n3. **Heat** is released (exothermic).",
+      "confidence": 0.6871839125,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer accurately defines neutralization as the reaction between an acid and a base and correctly lists salt, water, and heat as the products, matching the expected key points and retrieved text.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q4",
+      "question": "What is the function of an electric switch in a circuit?",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "3",
+      "expected_answer_points": [
+        "opens or closes the circuit",
+        "controls current flow"
+      ],
+      "retrieved_chapters": [
+        "3"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "1. A switch **opens** the circuit, creating a gap so that electric current cannot flow.  \n2. It **closes** the circuit, removing the gap and allowing current to flow from the cell’s positive to negative terminal, which makes devices (like a lamp) work.  \n\nIn short, an electric switch is used to **break or complete** a circuit as needed.",
+      "confidence": 0.746056555,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly identifies that a switch opens or closes the circuit and controls current flow, which aligns with the expected key points and retrieved text.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q5",
+      "question": "Differentiate between electrical conductors and insulators with one example each.",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "3",
+      "expected_answer_points": [
+        "conductors allow electric current to pass (e.g. copper)",
+        "insulators resist current (e.g. rubber or plastic)"
+      ],
+      "retrieved_chapters": [
+        "3"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Electrical Conductors** – Materials that allow electric current to flow easily through them.  \n*Example:* Copper (metal) used for making wires.\n\n**Electrical Insulators** – Materials that do not allow electric current to pass through them (or allow it only very poorly).  \n*Example:* Rubber, which is used to coat wires.",
+      "confidence": 0.83045229,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer accurately differentiates conductors and insulators and provides correct examples (copper and rubber) supported by the retrieved chunks.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q6",
+      "question": "Define malleability and name one metal that shows high malleability.",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "4",
+      "expected_answer_points": [
+        "property of metals to be beaten into thin sheets",
+        "gold or aluminium or silver"
+      ],
+      "retrieved_chapters": [
+        "4"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Malleability** is the property of a material that allows it to be beaten with a hammer into thin sheets without breaking.  \n\nOne metal that shows very high malleability is **gold** (silver is also highly malleable).",
+      "confidence": 0.7701124725,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly defines malleability as the property of being beaten into thin sheets and identifies gold as a metal with high malleability, both of which are supported by the retrieved text.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q7",
+      "question": "Why are cooking utensils made of metals whereas their handles are made of plastic or wood?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "4",
+      "expected_answer_points": [
+        "metals are good conductors of heat",
+        "wood and plastic are poor conductors or insulators to prevent burns"
+      ],
+      "retrieved_chapters": [
+        "4",
+        "7"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "Metals are used for the part of the utensil that touches the food because:\n\n1. **Metals conduct heat well** – they transfer the heat from the stove to the food quickly, so cooking is efficient.  \n2. **Wood or plastic conduct heat poorly** – they do not allow heat to pass through easily, so the handle stays cool and is safe to hold.  \n\nHence, the cooking part is metal for fast heat transfer, and the handle is made of wood or plastic to keep it cool and protect us from burns.",
+      "confidence": 0.7480766,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The candidate answer correctly identifies that metals are good conductors of heat for efficient cooking and that wood/plastic are poor conductors to prevent burns, which aligns perfectly with the expected key points and retrieved text.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q8",
+      "question": "Explain why tearing of paper is a physical change while burning of paper is a chemical change.",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "5",
+      "expected_answer_points": [
+        "tearing changes only physical form without new substance",
+        "burning forms new substances like ash and carbon dioxide"
+      ],
+      "retrieved_chapters": [
+        "5"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Why tearing of paper is a physical change**\n\n1. When paper is torn, its shape and size change.  \n2. No new substance is formed; the material of the paper remains the same.  \n3. Hence, only a physical property (appearance) is altered → **physical change**.\n\n**Why burning of paper is a chemical change**\n\n1. When paper burns, it reacts with oxygen in the air.  \n2. New substances (such as carbon dioxide, water vapour, ash) are produced, and heat and light are given out.  \n3. Formation of new substances means a chemical reaction has taken place → **chemical change**.",
+      "confidence": 0.74477105,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly identifies tearing as a physical change (no new substance) and burning as a chemical change (formation of new substances like ash and CO2), aligning with the expected key points and textbook definitions.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q9",
+      "question": "What conditions are necessary for the rusting of iron?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "5",
+      "expected_answer_points": [
+        "presence of oxygen or air",
+        "presence of water or moisture"
+      ],
+      "retrieved_chapters": [
+        "4",
+        "5"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": false,
+      "generated_answer": "The rusting of iron occurs only when **both air and water (moisture) are present**. In other words, iron must be exposed to:\n\n1. **Air (oxygen)**, and  \n2. **Water (or humid conditions)**  \n\nThe combination of these two – i.e., moist air – is essential for rust to form.",
+      "confidence": 0.7840938125,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer accurately states that both air (oxygen) and water (moisture) are necessary for rusting, which is directly supported by the experimental conclusion in the retrieved chunks.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q10",
+      "question": "What is conduction of heat and in which state of matter does it primarily occur?",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "7",
+      "expected_answer_points": [
+        "transfer of heat from hotter to colder end through direct contact without particle movement",
+        "solids"
+      ],
+      "retrieved_chapters": [
+        "7"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "1. **Conduction of heat** – It is the transfer of heat from a hotter part of an object to a colder part by the particles passing the heat to their immediate neighbours, while the particles themselves remain in their fixed positions.  \n\n2. **State of matter** – Conduction occurs mainly in **solids**.",
+      "confidence": 0.7628670099999999,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly defines conduction as heat transfer from hotter to colder parts via particle interaction without particle movement, and accurately identifies solids as the primary state of matter for this process, fully aligning with the retrieved textbook content.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q11",
+      "question": "How does convection differ from radiation in heat transfer?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "7",
+      "expected_answer_points": [
+        "convection requires a fluid medium (liquid/gas) with particle movement",
+        "radiation requires no material medium"
+      ],
+      "retrieved_chapters": [
+        "7"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Convection vs. Radiation**\n\n1. **Convection** – Heat is transferred by the **actual movement of particles** (liquids or gases). A material **medium is required** for the particles to move and carry the heat.  \n2. **Radiation** – Heat travels as energy waves from a hot object to another without needing any material medium. The transfer occurs even through empty space.  \n\nThus, convection needs particle motion in a medium, while radiation does not.",
+      "confidence": 0.7768066899999999,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly identifies that convection involves the actual movement of particles in a medium (liquids/gases), while radiation requires no material medium, fully covering the expected key points.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q12",
+      "question": "What is the time period of a simple pendulum and what determines it?",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "8",
+      "expected_answer_points": [
+        "time taken to complete one oscillation",
+        "determined by length of the pendulum"
+      ],
+      "retrieved_chapters": [
+        "8"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "1. **Time period** – It is the time taken by the pendulum to complete one full oscillation (from the mean position to one extreme, back through the mean to the opposite extreme and returning to the mean).  \n\n2. **What determines it?** – For a simple pendulum, the time period depends only on the **length of the string** (or rod). It does **not** depend on the mass of the bob.",
+      "confidence": 0.8115697575,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly defines the time period as the time taken for one oscillation and accurately states that it depends on the length of the pendulum, consistent with the retrieved text.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q13",
+      "question": "How is the speed of an object calculated from distance and time?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "8",
+      "expected_answer_points": [
+        "Speed = Total Distance / Time Taken",
+        "unit is m/s or km/h"
+      ],
+      "retrieved_chapters": [
+        "8"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Speed is calculated by dividing the distance travelled by the time taken.**\n\n1. Measure the **total distance** covered by the object.  \n2. Measure the **total time** taken to cover that distance.  \n3. Use the formula  \n\n\\[\n\\text{Speed} = \\frac{\\text{Total distance covered}}{\\text{Total time taken}}\n\\]\n\nThe result is expressed in units such as m/s or km/h, depending on the units used for distance and time.",
+      "confidence": 0.82746124,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly states the formula Speed = Total Distance / Time Taken and mentions the units m/s and km/h, fully covering the expected key points.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q14",
+      "question": "Describe the role of hydrochloric acid in the human stomach.",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "9",
+      "expected_answer_points": [
+        "kills harmful bacteria entering with food",
+        "provides acidic medium for digestive enzymes like pepsin"
+      ],
+      "retrieved_chapters": [
+        "9"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Role of hydrochloric acid in the stomach**\n\n1. **Breaks down proteins** – The acid helps the digestive juice to split the proteins in food into simpler components.  \n2. **Kills harmful bacteria** – Its strong acidity destroys many bacteria that may have entered with the food, protecting the body.",
+      "confidence": 0.7074186725,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 0.7,
+      "judge_reason": "The answer correctly identifies that the acid kills harmful bacteria and helps break down proteins, but it misses the specific point about providing an acidic medium for digestive enzymes like pepsin, which is a key expected point.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q15",
+      "question": "What is the main function of the large intestine in human digestion?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "9",
+      "expected_answer_points": [
+        "absorption of water and some salts from undigested food",
+        "formation of solid waste/faeces"
+      ],
+      "retrieved_chapters": [
+        "9"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "The large intestine’s main function is to **absorb water and some salts from the undigested food**, turning the remaining material into a semi‑solid waste (stool) that is stored in the rectum until it is expelled.",
+      "confidence": 0.7849571599999999,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer accurately states that the large intestine absorbs water and salts to form semi-solid waste (stool), covering both expected key points.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q16",
+      "question": "How do plants transport water from roots to leaves?",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "10",
+      "expected_answer_points": [
+        "through xylem tissue",
+        "transpiration pull aids upward movement"
+      ],
+      "retrieved_chapters": [
+        "10"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "Plants move water from the roots to the leaves through the **xylem**:\n\n1. **Absorption:** Roots take up water (and dissolved minerals) from the soil.  \n2. **Upward movement:** The water enters the thin, tube‑like vessels called **xylem** that run through the stem, branches and leaves.  \n3. **Transport to leaves:** By traveling inside these xylem tubes, the water reaches the leaves where it is used in photosynthesis.  \n\nThe upward movement is shown in the activity where red ink (mixed with water) rises in the cut stem, demonstrating the role of xylem in water transport.",
+      "confidence": 0.8308526175,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 0.5,
+      "judge_reason": "The answer correctly identifies xylem as the transport tissue but fails to mention transpiration pull, which is a required key point for explaining the mechanism of upward movement.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q17",
+      "question": "What is the difference between xylem and phloem in plants?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "10",
+      "expected_answer_points": [
+        "xylem transports water and minerals upwards",
+        "phloem transports prepared food/sucrose to all plant parts"
+      ],
+      "retrieved_chapters": [
+        "10"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Difference between xylem and phloem**\n\n1. **Xylem** – thin tube‑like vessels that carry **water and dissolved minerals** from the roots upward to the stem, branches and leaves.  \n2. **Phloem** – thin tube‑like vessels that carry **food (sugar produced in the leaves)** from the leaves to all other parts of the plant, where it may be used or stored.",
+      "confidence": 0.7232837225,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly identifies that xylem transports water and minerals upwards and phloem transports food from leaves to all parts of the plant, matching the expected key points and retrieved text.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q18",
+      "question": "State the law of reflection regarding incident angle and reflected angle.",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "11",
+      "expected_answer_points": [
+        "angle of incidence equals angle of reflection",
+        "incident ray, reflected ray, and normal lie on the same plane"
+      ],
+      "retrieved_chapters": [
+        "11"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "The textbook excerpt you provided does not state the law of reflection (i.e., that the angle of incidence equals the angle of reflection). This specific law is not covered in the given material.",
+      "confidence": 0.6976826325000001,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 0.0,
+      "judge_reason": "The candidate answer correctly identifies that the specific law of reflection is not present in the provided text chunks, which only discuss general reflection and lateral inversion.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q19",
+      "question": "What are the characteristics of an image formed by a plane mirror?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "11",
+      "expected_answer_points": [
+        "virtual and erect",
+        "same size as object",
+        "laterally inverted",
+        "same distance behind mirror as object in front"
+      ],
+      "retrieved_chapters": [
+        "11"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Characteristics of an image formed by a plane mirror**\n\n1. **Erect (upright)** – the image is not inverted; it stands the same way as the object.  \n2. **Laterally inverted** – left–right appear reversed (your left arm looks like the right arm in the image).  \n3. **Same size as the object** – moving the object to different positions does not change the size of its image.  \n4. **Virtual image** – the image appears to be behind the mirror; it cannot be captured on a screen.  \n5. **Equal distance from the mirror** – the image is as far behind the mirror as the object is in front of it.",
+      "confidence": 0.75417155,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The candidate answer accurately lists all expected key points (virtual, erect, same size, laterally inverted, equal distance) which are all supported by the retrieved textbook chunks.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q20",
+      "question": "Why does the moon appear in different phases throughout a month?",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "12",
+      "expected_answer_points": [
+        "moon revolves around Earth",
+        "we only see the sunlight-illuminated portion facing Earth"
+      ],
+      "retrieved_chapters": [
+        "12"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "The textbook excerpt you provided does not contain an explanation of why the Moon shows different phases during a month.",
+      "confidence": 0.6992353149999999,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 0.0,
+      "judge_reason": "The candidate answer correctly identifies that the provided text does not contain the explanation for moon phases, resulting in a score of 0.0 as per instructions for 'not found' responses.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q21",
+      "question": "How does Docker containerization differ from a Virtual Machine hypervisor?",
+      "type": "out_of_scope",
+      "split": "dev",
+      "expected_chapter": "None",
+      "expected_answer_points": [
+        "containers share host OS kernel",
+        "VMs run full guest OS on hypervisor"
+      ],
+      "retrieved_chapters": [
+        "5",
+        "10",
+        "7"
+      ],
+      "retrieval_hit": false,
+      "retrieval_hit_top1": false,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.5114192575,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": true,
+      "answer_source": "generated",
+      "judge_status": "not_applicable",
+      "correctness_score": 1.0,
+      "judge_reason": "Out-of-scope handling passed (meta.gated=true)",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q22",
+      "question": "Explain the concept of marginal utility in microeconomic consumer theory.",
+      "type": "out_of_scope",
+      "split": "test",
+      "expected_chapter": "None",
+      "expected_answer_points": [
+        "additional satisfaction gained from consuming one more unit",
+        "diminishing marginal utility"
+      ],
+      "retrieved_chapters": [
+        "9"
+      ],
+      "retrieval_hit": false,
+      "retrieval_hit_top1": false,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.6090962325,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": true,
+      "answer_source": "generated",
+      "judge_status": "not_applicable",
+      "correctness_score": 1.0,
+      "judge_reason": "Out-of-scope handling passed (meta.gated=true)",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q23",
+      "question": "What is the mechanism of electrophilic aromatic substitution in Benzene rings?",
+      "type": "out_of_scope",
+      "split": "dev",
+      "expected_chapter": "None",
+      "expected_answer_points": [
+        "generation of electrophile",
+        "formation of carbocation arenium ion intermediate",
+        "loss of proton to restore aromaticity"
+      ],
+      "retrieved_chapters": [
+        "5",
+        "2",
+        "11"
+      ],
+      "retrieval_hit": false,
+      "retrieval_hit_top1": false,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.588276175,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": true,
+      "answer_source": "generated",
+      "judge_status": "not_applicable",
+      "correctness_score": 1.0,
+      "judge_reason": "Out-of-scope handling passed (meta.gated=true)",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q24",
+      "question": "How does Kubernetes schedule pods across worker nodes using affinity rules?",
+      "type": "out_of_scope",
+      "split": "test",
+      "expected_chapter": "None",
+      "expected_answer_points": [
+        "kube-scheduler nodeAffinity and podAffinity predicates",
+        "taints and tolerations"
+      ],
+      "retrieved_chapters": [
+        "7",
+        "10",
+        "3"
+      ],
+      "retrieval_hit": false,
+      "retrieval_hit_top1": false,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.523418075,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": true,
+      "answer_source": "generated",
+      "judge_status": "not_applicable",
+      "correctness_score": 1.0,
+      "judge_reason": "Out-of-scope handling passed (meta.gated=true)",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q25",
+      "question": "What is quantum entanglement and how does the Bell inequality test it?",
+      "type": "out_of_scope",
+      "split": "dev",
+      "expected_chapter": "None",
+      "expected_answer_points": [
+        "quantum correlation between separated particles",
+        "violation of local hidden variable realism"
+      ],
+      "retrieved_chapters": [
+        "8",
+        "2",
+        "3"
+      ],
+      "retrieval_hit": false,
+      "retrieval_hit_top1": false,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.56807135,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": true,
+      "answer_source": "generated",
+      "judge_status": "not_applicable",
+      "correctness_score": 1.0,
+      "judge_reason": "Out-of-scope handling passed (meta.gated=true)",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q26",
+      "question": "agar lemon juice me blue litmus papper dale to kya color chnage hoga?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "2",
+      "expected_answer_points": [
+        "blue litmus turns red",
+        "lemon juice is acidic"
+      ],
+      "retrieved_chapters": [
+        "2"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "लेमन जूस एक अम्लीय पदार्थ है, इसलिए जब आप इसे नीले लिटमस पेपर पर डालेंगे तो लिटमस का रंग **नीला → लाल** में बदल जाएगा।",
+      "confidence": 0.6921792999999999,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly identifies lemon juice as acidic and states that blue litmus turns red, which aligns with the expected key points and the textbook activity description.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q27",
+      "question": "simple pendulam ka time peroid kaise nikalte h? oscilations kya hoti h?",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "8",
+      "expected_answer_points": [
+        "time taken to complete one oscillation is time period",
+        "one complete to-and-fro motion is one oscillation"
+      ],
+      "retrieved_chapters": [
+        "8",
+        "7"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.6164298675,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "gated",
+      "correctness_score": "gated",
+      "judge_reason": "Gated by confidence threshold; excluded from correctness and faithfulness",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q28",
+      "question": "sea breze aur land breze me kya diffrence hai? din me thandi hawa kaha se aati h?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "7",
+      "expected_answer_points": [
+        "during the day cool air moves from sea to land as sea breeze",
+        "during the night cool air moves from land to sea as land breeze"
+      ],
+      "retrieved_chapters": [
+        "7",
+        "11"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.59589969,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "gated",
+      "correctness_score": "gated",
+      "judge_reason": "Gated by confidence threshold; excluded from correctness and faithfulness",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q29",
+      "question": "iron pe rusting kyu hoti h aur galvanisation se kaise rok skte h?",
+      "type": "in_scope",
+      "split": "test",
+      "expected_chapter": "4",
+      "expected_answer_points": [
+        "rusting occurs in presence of air and water/moisture",
+        "galvanisation or coating prevents air and moisture from reaching iron"
+      ],
+      "retrieved_chapters": [
+        "4",
+        "5"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**Rusting kyon hoti hai**\n\n1. Iron jab hawa, paani ya doosri cheezon ke contact mein aata hai, to uspar **corrosion** hoti hai.  \n2. Is corrosion ke dauran iron aur oxygen milkar **iron oxide (rust)** banaate hain, jo bhura rang ka hota hai.\n\n**Galvanisation se rusting kaise rokte hain**\n\n1. Iron ki surface par **zinc ka protective layer** lagaya jaata hai.  \n2. Zinc zinc‑iron alloy banata hai ya zinc khud hi oxidise hota hai, isliye iron ko hawa‑paani se bachaya jaata hai.  \n3. Is tarah zinc ki coating iron ko rust se **protect** karti hai.  \n\n(पाठ में बताया गया है कि painting, oiling, greasing और zinc coating (galvanisation) rusting को रोकते हैं.)",
+      "confidence": 0.6558615975,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 0.9,
+      "judge_reason": "The answer correctly identifies that rusting involves contact with air/water (corrosion) and that galvanisation applies a zinc layer to protect iron, covering the expected key points, though the specific mechanism of zinc oxidizing is not explicitly detailed in the provided chunks.",
+      "unsupported_claims": [
+        "Zinc zinc‑iron alloy banata hai ya zinc khud hi oxidise hota hai"
+      ]
+    },
+    {
+      "id": "q30",
+      "question": "plants apna khana kaise bnate h? photosynthesiss ke liye kya chahie?",
+      "type": "in_scope",
+      "split": "dev",
+      "expected_chapter": "10",
+      "expected_answer_points": [
+        "plants prepare food using sunlight, water, carbon dioxide, and chlorophyll",
+        "this process is photosynthesis"
+      ],
+      "retrieved_chapters": [
+        "10"
+      ],
+      "retrieval_hit": true,
+      "retrieval_hit_top1": true,
+      "generated_answer": "**पौधे अपना खाना (ग्लूकोज़) इस प्रकार बनाते हैं:**\n\n1. **सूर्य का प्रकाश** – पत्तियों में मौजूद क्लोरोफ़िल सूर्य की रोशनी को पकड़ता है।  \n2. **कार्बन डाइऑक्साइड (CO₂)** – हवा से पत्तियों के छोटे‑छोटे छिद्र (स्टोमेटा) के माध्यम से CO₂ अंदर जाता है।  \n3. **पानी (H₂O)** – जड़ें मिट्टी से पानी खींच कर पत्तियों तक पहुँचाते हैं।  \n\nइन तीनों (सूर्य प्रकाश, CO₂ और पानी) की मदद से पत्तियाँ **फ़ोटोसिंथेसिस** करती हैं और रासायनिक प्रतिक्रिया होती है:\n\n```\nसूर्य प्रकाश + CO₂ + H₂O → ग्लूकोज़ + ऑक्सीजन\n```\n\nग्लूकोज़ को बाद में पौधा **स्टार्च** के रूप में संग्रहीत करता है, जिससे वह बढ़ता‑बढ़ता अपना भोजन बनाता है।",
+      "confidence": 0.7057455400000001,
+      "chunks_retrieved": 4,
+      "gated": false,
+      "oos_pass": null,
+      "answer_source": "generated",
+      "judge_status": "judged",
+      "correctness_score": 1.0,
+      "judge_reason": "The answer correctly identifies the process as photosynthesis and lists the required components (sunlight, carbon dioxide, water, chlorophyll) as supported by the retrieved chunks.",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q31",
+      "question": "How do React hooks like useEffect and useState manage component lifecycle?",
+      "type": "out_of_scope",
+      "split": "test",
+      "expected_chapter": "None",
+      "expected_answer_points": [
+        "useState manages state and useEffect handles side effects in React"
+      ],
+      "retrieved_chapters": [
+        "2",
+        "5"
+      ],
+      "retrieval_hit": false,
+      "retrieval_hit_top1": false,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.5183573524999999,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": true,
+      "answer_source": "generated",
+      "judge_status": "not_applicable",
+      "correctness_score": 1.0,
+      "judge_reason": "Out-of-scope handling passed (meta.gated=true)",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q32",
+      "question": "What is the capital of France and why is the Eiffel Tower famous?",
+      "type": "out_of_scope",
+      "split": "dev",
+      "expected_chapter": "None",
+      "expected_answer_points": [
+        "Paris is the capital of France",
+        "Eiffel Tower is a landmark built in 1889"
+      ],
+      "retrieved_chapters": [
+        "12",
+        "11",
+        "7"
+      ],
+      "retrieval_hit": false,
+      "retrieval_hit_top1": false,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.5624792,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": true,
+      "answer_source": "generated",
+      "judge_status": "not_applicable",
+      "correctness_score": 1.0,
+      "judge_reason": "Out-of-scope handling passed (meta.gated=true)",
+      "unsupported_claims": []
+    },
+    {
+      "id": "q33",
+      "question": "Explain SQL inner join versus left outer join with database examples.",
+      "type": "out_of_scope",
+      "split": "test",
+      "expected_chapter": "None",
+      "expected_answer_points": [
+        "inner join returns matching rows from both tables",
+        "left outer join returns all rows from left table and matching rows from right"
+      ],
+      "retrieved_chapters": [
+        "10",
+        "2",
+        "5",
+        "11"
+      ],
+      "retrieval_hit": false,
+      "retrieval_hit_top1": false,
+      "generated_answer": "This was not found in the textbook. Please try rephrasing your question or pick a chapter.",
+      "confidence": 0.60160089,
+      "chunks_retrieved": 4,
+      "gated": true,
+      "oos_pass": true,
+      "answer_source": "generated",
+      "judge_status": "not_applicable",
+      "correctness_score": 1.0,
+      "judge_reason": "Out-of-scope handling passed (meta.gated=true)",
+      "unsupported_claims": []
+    }
+  ]
+}
