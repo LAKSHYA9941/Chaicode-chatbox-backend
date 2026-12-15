@@ -44,3 +44,23 @@
 - **Status:** Complete (adopted Variant B: normalized query with existing `search_query` embedding; `RAG_MIN_CONFIDENCE=0.65` unchanged)
 - **Files Changed:** `apps/brain/app/query_norm.py`, `apps/brain/app/rag.py`, `apps/brain/app/doubt_graph.py`, `apps/brain/evals/probe_hinglish.py`, `apps/brain/evals/probe_results.json`
 - **How to Test:** Run `evals/probe_hinglish.py` for the 4-variant retrieval-only comparison, and verify `meta.normalized_query` / `meta.normalization` on `/rag/query` and `/rag/doubt`.
+
+## PART 0 — Harden /rag/doubt memory + script rule
+- **Status:** Partial (rewrite + retrieval + memory isolation verified; live Groq answer completion blocked by expired `GROQ_API_KEY` 401)
+- **Files Changed:** `apps/brain/app/doubt_graph.py`, `apps/brain/app/rag.py`
+- **How to Test:** Run `py_compile` on `doubt_graph.py` and `rag.py`; send 3 `/rag/doubt` turns (`s1` turn 1, `s1` `"aage?"`, `s2` `"aage?"`) with valid `GROQ_API_KEY`.
+
+## PART 1 — Express /rag/doubt proxy + fallback
+- **Status:** Complete
+- **Files Changed:** `controllers/askControllers.js`
+- **How to Test:** Set `USE_DOUBT_GRAPH=true`, `POST /api/ask` with `{query, courseId, sessionId}`; verify `/rag/doubt` receives `session_id = ${req.user.id}:${sessionId}` with HMAC + 25s timeout and falls back to `/rag/query` then Node `ask()` on error.
+
+## PART 2 — Frontend sessionId lifecycle
+- **Status:** Complete
+- **Files Changed:** `Chaicode-chatbox-frontend/src/hooks/useChat.js`
+- **How to Test:** Run `node --check Chaicode-chatbox-frontend/src/hooks/useChat.js`; open Dashboard chat, send two turns, clear chat or switch course, and verify a fresh UUID `sessionId` is sent.
+
+## PART 3 — End-to-end verification notes
+- **Status:** Complete (note: LangGraph `MemorySaver` stores session memory in-process and is lost on Brain server restart)
+- **Files Changed:** `apps/brain/PROGRESS.md`
+- **How to Test:** Login in frontend, ask `"What is litmus?"` then `"aage?"` in the same course; verify follow-up stays on litmus, and reset occurs on clear-chat/course switch.
