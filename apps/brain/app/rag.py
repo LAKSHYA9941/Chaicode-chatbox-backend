@@ -127,7 +127,8 @@ def get_system_prompt(
         "2. If the provided context does not answer the question, say clearly that it is not covered in the textbook.\n"
         "3. Never mention MERN, coding, programming, web development, or any other courses, and never include any 'motivation tip' or external links.\n"
         "4. Reply in the student's language (English, Hindi, or Hinglish) matching how the question is asked.\n"
-        "5. Keep answers short and simple for a school student, and use numbered steps (1., 2., 3.) for procedures or processes."
+        "5. Keep answers short and simple for a school student, and use numbered steps (1., 2., 3.) for procedures or processes.\n"
+        "6. Reply in the same script as the student's question: keep Romanized Hinglish in Roman script, and use Devanagari only if the student's question is in Devanagari."
     )
 
 

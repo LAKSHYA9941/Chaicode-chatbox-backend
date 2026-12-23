@@ -82,15 +82,18 @@ def node_rewrite_followup(state: DoubtState) -> Dict[str, Any]:
         }
 
     # Fold follow-up rewriting and Hinglish/typo normalization into a single LLM call
-    recent_history = history[-4:]
+    recent_history = history[-12:]
     history_text = "\n".join(f"{h['role'].capitalize()}: {h['content']}" for h in recent_history)
 
     system_prompt = (
         "You are an intelligent query rewriter for an educational science assistant.\n"
-        "Given the conversation history (if any) and the student's latest question, rewrite it as "
+        "Given the conversation history and the student's latest question, rewrite the latest question as "
         "one clear, plain-English standalone science question suitable for textbook retrieval.\n"
         "Rules:\n"
+        "- When CONVERSATION HISTORY is NOT (none) and LATEST QUERY is a follow-up (e.g. 'aage?', 'aur batao', 'explain more', 'why?', 'next?'), "
+        "you MUST resolve it using the science topic from the earlier user question(s) in CONVERSATION HISTORY into a full standalone science question.\n"
         "- If the question is in Hinglish, transliterated Hindi, or has typos, rewrite it into plain English.\n"
+        "- ONLY if CONVERSATION HISTORY is (none) and the query is an ambiguous follow-up with no topic (e.g. 'aage?', 'more?'), return it as-is without inventing a topic.\n"
         "- Keep all science terms and the student's intent.\n"
         "- Do NOT answer the question and do NOT add any new facts.\n\n"
         "OUTPUT FORMAT — Respond ONLY with JSON:\n"
@@ -101,12 +104,37 @@ def node_rewrite_followup(state: DoubtState) -> Dict[str, Any]:
     )
 
     try:
-        raw_json = _call_llm_json(
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            model=state.get("model"),
-            max_tokens=256,
-        )
+        explicit_norm_model = os.getenv("QUERY_NORM_MODEL") or state.get("model")
+        fallback_norm_model = os.getenv("QUERY_NORM_FALLBACK_MODEL", "openai/gpt-oss-20b")
+        if explicit_norm_model:
+            raw_json = _call_llm_json(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                model=explicit_norm_model,
+                max_tokens=256,
+            )
+        elif os.getenv("GEMINI_API_KEY"):
+            try:
+                raw_json = _call_gemini_json(
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    max_tokens=256,
+                )
+            except Exception as gem_err:
+                logger.warning("Gemini doubt rewrite failed (%s); falling back to %s.", gem_err, fallback_norm_model)
+                raw_json = _call_llm_json(
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    model=fallback_norm_model,
+                    max_tokens=256,
+                )
+        else:
+            raw_json = _call_llm_json(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                model=fallback_norm_model,
+                max_tokens=256,
+            )
         rewritten = raw_json.get("standalone_query") if isinstance(raw_json, dict) else ""
         standalone = rewritten.strip() if rewritten else ""
         if not standalone:
@@ -170,8 +198,8 @@ def node_generate(state: DoubtState) -> Dict[str, Any]:
         user_prompt = f"Context (from textbook materials):\n{context}\n\nQuestion: {original_query}"
 
         messages = [{"role": "system", "content": resolved_system_prompt}]
-        # Add brief conversation history context
-        for h in history[-3:]:
+        # Cap history included in answer prompt to the last 6 turns (12 messages)
+        for h in history[-12:]:
             messages.append({"role": h["role"], "content": h["content"]})
         messages.append({"role": "user", "content": user_prompt})
 
@@ -189,9 +217,10 @@ def node_generate(state: DoubtState) -> Dict[str, Any]:
             logger.error("Doubt LLM completion failed: %s", exc)
             answer = f"Sorry, there was an error generating the answer: {exc}"
 
-    # Update history with current turn
+    # Update history with current turn and trim stored state to the last 12 messages (6 turns)
     history.append({"role": "user", "content": original_query})
     history.append({"role": "assistant", "content": answer})
+    history = history[-12:]
 
     # Prepare sources and metadata
     sources = [{"chunk_text": d.get("chunk_text", ""), "score": d.get("score", 0.0)} for d in docs]
