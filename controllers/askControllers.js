@@ -1,18 +1,17 @@
 import crypto from "crypto";
 import NodeCache from "node-cache";
-import { ask } from "../config/genai.js";
 import { Course } from "../models/Course.model.js";
 import { Message } from "../models/Message.model.js";
 
 const courseCache = new NodeCache({ stdTTL: 600 }); // Cache courses for 10 minutes
-const DOUBT_TIMEOUT_MS = 25000;
+const BRAIN_TIMEOUT_MS = 25000;
 
 const callPythonBrainEndpoint = async ({
   brainUrl,
   secret,
   endpointPath,
   body,
-  timeoutMs,
+  timeoutMs = BRAIN_TIMEOUT_MS,
 }) => {
   const payload = JSON.stringify(body);
   const timestamp = Date.now().toString();
@@ -38,14 +37,12 @@ const callPythonBrainEndpoint = async ({
 
     if (!brainRes.ok) {
       const errorData = await brainRes.json().catch(() => ({}));
-      if (brainRes.status === 503 && errorData?.detail?.includes?.("outdated")) {
-        const mismatchErr = new Error("Course vector store is outdated");
-        mismatchErr.code = "QDRANT_DIMENSION_MISMATCH";
-        mismatchErr.details = errorData?.detail || null;
-        throw mismatchErr;
-      }
       const err = new Error(errorData?.detail || `Brain API error: ${brainRes.statusText}`);
       err.status = brainRes.status;
+      err.details = errorData?.detail || null;
+      if (brainRes.status === 503 && errorData?.detail?.includes?.("outdated")) {
+        err.code = "VECTOR_DIMENSION_MISMATCH";
+      }
       throw err;
     }
 
@@ -55,7 +52,7 @@ const callPythonBrainEndpoint = async ({
   }
 };
 
-export const askQuestion = async (req, res, next) => {
+export const askQuestion = async (req, res) => {
   try {
     const { query, coursename, courseId } = req.body;
     if (!query) return res.status(400).json({ error: "Missing query" });
@@ -86,13 +83,14 @@ export const askQuestion = async (req, res, next) => {
 
     const userId = req.user?.id || req.user?._id?.toString();
     const started = Date.now();
-    let answer;
-    const usePythonBrain = String(process.env.USE_PYTHON_BRAIN).toLowerCase() === "true" || process.env.USE_PYTHON_BRAIN === "1";
-    const useDoubtGraph = String(process.env.USE_DOUBT_GRAPH).toLowerCase() === "true" || process.env.USE_DOUBT_GRAPH === "1";
-    const brainUrl = process.env.BRAIN_URL || "http://localhost:8000";
+    const useDoubtGraph =
+      String(process.env.USE_DOUBT_GRAPH).toLowerCase() === "true" ||
+      process.env.USE_DOUBT_GRAPH === "1";
+    const brainUrl = (process.env.BRAIN_URL || "http://localhost:8000").replace(/\/+$/, "");
     const secret = process.env.BRAIN_SHARED_SECRET || process.env.HMAC_SECRET || "sentinel-brain-secret";
 
-    const queryBody = {
+    let endpointPath = "/rag/query";
+    let body = {
       query,
       collection_name: course.qdrantCollection,
       course_id: course.courseId,
@@ -101,79 +99,51 @@ export const askQuestion = async (req, res, next) => {
       ...(req.body?.subject_filter ? { subject_filter: req.body.subject_filter } : {}),
     };
 
+    if (useDoubtGraph) {
+      if (!userId) {
+        return res.status(401).json({ error: "Authentication required for chat sessions" });
+      }
+      endpointPath = "/rag/doubt";
+      body = {
+        session_id: `${userId}:${clientSessionId}`,
+        query,
+        collection_name: course.qdrantCollection,
+        course_name: course.name,
+        ...(req.body?.class_filter ? { class_filter: req.body.class_filter } : {}),
+        ...(req.body?.subject_filter ? { subject_filter: req.body.subject_filter } : {}),
+      };
+    }
+
+    let brainData;
     try {
-      let doubtSucceeded = false;
-
-      if (useDoubtGraph) {
-        if (!userId) {
-          throw new Error("Authenticated user id is required for doubt sessions");
-        }
-        try {
-          const doubtData = await callPythonBrainEndpoint({
-            brainUrl,
-            secret,
-            endpointPath: "/rag/doubt",
-            body: {
-              session_id: `${userId}:${clientSessionId}`,
-              query,
-              collection_name: course.qdrantCollection,
-              course_name: course.name,
-              ...(req.body?.class_filter ? { class_filter: req.body.class_filter } : {}),
-              ...(req.body?.subject_filter ? { subject_filter: req.body.subject_filter } : {}),
-            },
-            timeoutMs: DOUBT_TIMEOUT_MS,
-          });
-          answer = doubtData.answer;
-          doubtSucceeded = true;
-        } catch (doubtErr) {
-          if (doubtErr?.code === "QDRANT_DIMENSION_MISMATCH") {
-            throw doubtErr;
-          }
-          console.warn("Doubt endpoint failed, falling back to /rag/query:", doubtErr.message);
-        }
-      }
-
-      if (!doubtSucceeded) {
-        let querySucceeded = false;
-        if (usePythonBrain || useDoubtGraph) {
-          try {
-            const data = await callPythonBrainEndpoint({
-              brainUrl,
-              secret,
-              endpointPath: "/rag/query",
-              body: queryBody,
-            });
-            answer = data.answer;
-            querySucceeded = true;
-          } catch (queryErr) {
-            if (queryErr?.code === "QDRANT_DIMENSION_MISMATCH" || !useDoubtGraph) {
-              throw queryErr;
-            }
-            console.warn("/rag/query fallback failed, falling back to Node ask():", queryErr.message);
-          }
-        }
-
-        if (!querySucceeded) {
-          // Node.js genai.js fallback
-          ({ answer } = await ask(query, {
-            courseName: course.name,
-            collectionName: course.qdrantCollection,
-          }));
-        }
-      }
+      brainData = await callPythonBrainEndpoint({
+        brainUrl,
+        secret,
+        endpointPath,
+        body,
+        timeoutMs: BRAIN_TIMEOUT_MS,
+      });
     } catch (err) {
-      if (err?.code === "QDRANT_DIMENSION_MISMATCH") {
+      console.error(`Brain request failed (${endpointPath}):`, {
+        message: err.message,
+        status: err.status,
+        code: err.code,
+        details: err.details || null,
+      });
+      if (err?.code === "VECTOR_DIMENSION_MISMATCH") {
         return res.status(503).json({
           error: "VECTOR_DIMENSION_MISMATCH",
           message:
             "Course vector store is outdated. Please re-run ingestion for this course to regenerate embeddings.",
-          details: err.details || null,
         });
       }
-      throw err;
+      return res.status(503).json({
+        error: "BRAIN_UNAVAILABLE",
+        message: "The AI tutor service is temporarily unavailable. Please try again shortly.",
+      });
     }
 
-
+    const answer = brainData?.answer ?? "";
     const latencyMs = Date.now() - started;
 
     // fire-and-forget logging
@@ -183,7 +153,7 @@ export const askQuestion = async (req, res, next) => {
       query,
       answer,
       latencyMs,
-    }).catch(e => console.warn("message log failed", e.message));
+    }).catch((e) => console.warn("message log failed", e.message));
 
     res.json({
       ragAnswer: answer,
@@ -192,15 +162,7 @@ export const askQuestion = async (req, res, next) => {
       quota: req.rateLimit ?? null,
     });
   } catch (err) {
-    if (err?.code === "QDRANT_DIMENSION_MISMATCH") {
-      return res.status(503).json({
-        error: "VECTOR_DIMENSION_MISMATCH",
-        message:
-          "Course vector store is outdated. Please re-run ingestion for this course to regenerate embeddings.",
-        details: err.details || null,
-      });
-    }
-    console.error("Error in askQuestion:", err); // More detailed error logging
+    console.error("Error in askQuestion:", err);
     res.status(500).json({
       error: "Error processing your request",
       details: process.env.NODE_ENV === "development" ? err.message : undefined,

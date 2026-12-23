@@ -1,6 +1,5 @@
 import { Router } from "express";
 import multer from "multer";
-import path from "path";
 import authenticateToken from "../middlewares/authMiddleware.js";
 import requireSuperuser from "../middlewares/roleMiddleware.js";
 import {
@@ -14,15 +13,31 @@ import {
 
 const router = Router();
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: (_req, _file, cb) => cb(null, path.join(process.cwd(), "uploads")),
-    filename: (_req, file, cb) => cb(null, `${Date.now()}-${file.originalname}`),
-  }),
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024, // 5 MB per file
+    files: 50,
+  },
   fileFilter: (_req, file, cb) => {
-    if (file.originalname.toLowerCase().endsWith(".vtt")) cb(null, true);
-    else cb(new Error("Only .vtt files are allowed"));
+    const name = (file.originalname || "").toLowerCase();
+    if (name.endsWith(".md")) {
+      cb(null, true);
+    } else if (name.endsWith(".vtt")) {
+      cb(new Error(".vtt files are no longer supported; please upload .md files only"));
+    } else {
+      cb(new Error("Only .md files are allowed"));
+    }
   },
 });
+
+const handleUpload = (req, res, next) => {
+  upload.array("files", 50)(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ message: err.message });
+    }
+    next();
+  });
+};
 
 router.use(authenticateToken, requireSuperuser);
 
@@ -31,7 +46,7 @@ router.get("/courses", listCourses);
 router.put("/courses/:courseId", updateCourse);
 router.delete("/courses/:courseId", deleteCourse);
 
-router.post("/ingest/:courseId", upload.array("files", 500), ingestCourse);
+router.post("/ingest/:courseId", handleUpload, ingestCourse);
 
 router.get("/insights", getInsights);
 
