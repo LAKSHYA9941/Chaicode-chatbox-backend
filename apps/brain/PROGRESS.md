@@ -64,3 +64,28 @@
 - **Status:** Complete (note: LangGraph `MemorySaver` stores session memory in-process and is lost on Brain server restart)
 - **Files Changed:** `apps/brain/PROGRESS.md`
 - **How to Test:** Login in frontend, ask `"What is litmus?"` then `"aage?"` in the same course; verify follow-up stays on litmus, and reset occurs on clear-chat/course switch.
+
+## THIN GATEWAY PART 0 — Inventory
+- **Status:** Complete (read-only grep across controllers, routes, services, config, scripts, index.js, package.json)
+- **Importers of `config/genai.js`:** `controllers/adminController.js`, `controllers/askControllers.js`, `controllers/voiceController.js`, `services/ingestionService.js`, `config/ingest.js`, `index.js`
+- **Importers of `services/ingestionService.js`:** `controllers/adminController.js`
+
+## THIN GATEWAY PART 1 — Brain-only Q&A
+- **Status:** Complete (`USE_DOUBT_GRAPH ? /rag/doubt : /rag/query`; `USE_PYTHON_BRAIN` ignored; 503 on brain failure)
+- **Files Changed:** `controllers/askControllers.js`
+- **How to Test:** Mock `fetch` for 200 and 503 against `askQuestion` with `USE_DOUBT_GRAPH` true/false.
+
+## THIN GATEWAY PART 2 — Delete voice feature
+- **Status:** Complete (deleted `controllers/voiceController.js` and `routes/voiceRoutes.js`; removed `/api/voice` from `index.js`)
+- **Files Changed:** `index.js`, deleted `controllers/voiceController.js`, `routes/voiceRoutes.js`
+- **How to Test:** Confirm `index.js` imports cleanly and `/api/voice` is not mounted.
+
+## THIN GATEWAY PART 3 & 4 — Markdown memory ingestion proxy
+- **Status:** Complete (`/rag/ingest` already accepts JSON `files: [{originalname, content}]`, so Brain was left untouched; fixed missing `X-Timestamp` HMAC header in Express)
+- **Files Changed:** `routes/adminRoutes.js`, `controllers/adminController.js`
+- **How to Test:** Upload a `.md` file via `/api/admin/ingest/:courseId` (accepted, no disk temp file) and a `.vtt` file (rejected with 400).
+
+## THIN GATEWAY PART 5 — Delete Qdrant files and prune packages
+- **Status:** Complete (deleted `services/ingestionService.js`, `config/ingest.js`, `config/genai.js`, `dim.js`, `test-qdrant.js`; removed `@qdrant/js-client-rest`, `langchain`, `@langchain/*`, `@huggingface/inference`, `neo4j-driver`, `node-webvtt`, `openai`, `zod`; kept `multer`)
+- **Files Changed:** `index.js`, `package.json`, `package-lock.json`
+- **How to Test:** Run `node --check` on touched JS files and verify Express grep + mocked tests.

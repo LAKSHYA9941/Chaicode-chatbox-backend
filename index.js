@@ -7,7 +7,6 @@ import fs from "fs";
 import askRoutes from "./routes/askRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import oauthRoutes from "./routes/oauthRoutes.js";
-import voiceRoutes from "./routes/voiceRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import courseRoutes from "./routes/courseRoutes.js";
 import healthRoutes from "./routes/healthRoutes.js";
@@ -65,7 +64,6 @@ try { fs.mkdirSync("uploads", { recursive: true }); } catch { }
 app.use("/api/ask", askRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/oauth", oauthRoutes);
-app.use("/api/voice", voiceRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/health", healthRoutes);
@@ -76,16 +74,8 @@ app.get("/", (req, res) => res.send("Hello World!"));
 /* ---------- error handler ---------- */
 app.use(errorHandler);
 
-import { client } from "./config/genai.js";
-
 /* ---------- start server ---------- */
-app.listen(PORT, async () => {
+app.listen(PORT, () => {
   console.log(`✅ Backend running at http://localhost:${PORT}`);
-  try {
-    const collections = await client.getCollections();
-    console.log("✅ Connected to Qdrant:", process.env.QDRANT_URL);
-    console.log("   Collections:", collections.collections.map(c => c.name).join(", ") || "None");
-  } catch (err) {
-    console.error("❌ Failed to connect to Qdrant:", err.message,err);
-  }
+  console.log(`🧠 Python Brain URL: ${process.env.BRAIN_URL || "http://localhost:8000"}`);
 });

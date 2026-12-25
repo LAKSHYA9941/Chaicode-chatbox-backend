@@ -1,10 +1,7 @@
 import crypto from "crypto";
-import fs from "fs";
 import asyncHandler from "../utils/asynchandler.js";
 import { Course } from "../models/Course.model.js";
 import { Ingestion } from "../models/Ingestion.model.js";
-import { ingestVttFiles } from "../services/ingestionService.js";
-import { client as qdrant } from "../config/genai.js";
 
 export const createCourse = asyncHandler(async (req, res) => {
   const { courseId, name, iconUrl, description, qdrantCollection } = req.body;
@@ -46,13 +43,9 @@ export const updateCourse = asyncHandler(async (req, res) => {
 
 export const deleteCourse = asyncHandler(async (req, res) => {
   const { courseId } = req.params;
-  const { dropVectors } = req.query;
   const course = await Course.findOne({ courseId });
   if (!course) return res.status(404).json({ message: "Course not found" });
 
-  if (String(dropVectors) === "true") {
-    try { await qdrant.deleteCollection(course.qdrantCollection); } catch { }
-  }
   await Course.deleteOne({ _id: course._id });
   res.json({ message: "Course deleted" });
 });
@@ -75,100 +68,90 @@ export const ingestCourse = asyncHandler(async (req, res) => {
     createdBy: req.user?._id || null,
   });
 
-  const usePythonBrain = String(process.env.USE_PYTHON_BRAIN).toLowerCase() === "true" || process.env.USE_PYTHON_BRAIN === "1";
-
   try {
-    let result;
-    const progressUpdates = [];
+    const filePayload = req.files.map((f) => ({
+      originalname: f.originalname || f.filename,
+      content: f.buffer ? f.buffer.toString("utf8") : "",
+    }));
 
-    if (usePythonBrain) {
-      // Python FastAPI Brain Ingestion
-      const filePayload = req.files.map((f) => {
-        let content = "";
-        try {
-          if (f.path && fs.existsSync(f.path)) {
-            content = fs.readFileSync(f.path, "utf8");
-          }
-        } catch (err) { }
-        return {
-          path: f.path,
-          originalname: f.originalname || f.filename,
-          content: content || undefined,
-        };
-      });
+    const brainUrl = (process.env.BRAIN_URL || "http://localhost:8000").replace(/\/+$/, "");
+    const secret = process.env.BRAIN_SHARED_SECRET || process.env.HMAC_SECRET || "sentinel-brain-secret";
 
-      const brainUrl = process.env.BRAIN_URL || "http://localhost:8000";
-      const secret = process.env.BRAIN_SHARED_SECRET || process.env.HMAC_SECRET || "sentinel-brain-secret";
+    const requestBody = {
+      course_id: course.courseId,
+      collection_name: course.qdrantCollection,
+      files: filePayload,
+      force_recreate: forceRecreate,
+      ...(req.body?.class_name || req.body?.class ? { class_name: String(req.body.class_name || req.body.class) } : {}),
+      ...(req.body?.subject ? { subject: String(req.body.subject) } : {}),
+      ...(req.body?.chapter ? { chapter: String(req.body.chapter) } : {}),
+    };
 
-      const payload = JSON.stringify({
-        course_id: course.courseId,
-        collection_name: course.qdrantCollection,
-        files: filePayload,
-        file_paths: req.files.map((f) => f.path),
-        force_recreate: forceRecreate,
-      });
+    const payload = JSON.stringify(requestBody);
+    const timestamp = Date.now().toString();
+    const signature = crypto
+      .createHmac("sha256", secret)
+      .update(`${timestamp}.${payload}`)
+      .digest("hex");
 
-      const signature = crypto.createHmac("sha256", secret).update(payload).digest("hex");
+    const brainRes = await fetch(`${brainUrl}/rag/ingest`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Signature": signature,
+        "X-Timestamp": timestamp,
+      },
+      body: payload,
+    });
 
-      const brainRes = await fetch(`${brainUrl}/rag/ingest`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Signature": signature,
-        },
-        body: payload,
-      });
-
-      if (!brainRes.ok) {
-        const errorData = await brainRes.json().catch(() => ({}));
-        throw new Error(errorData?.detail || `Brain API error: ${brainRes.statusText}`);
-      }
-
-      result = await brainRes.json();
-    } else {
-      // Node.js ingestionService.js fallback
-      result = await ingestVttFiles({
-        course,
-        files: req.files,
-        forceRecreate,
-        onProgress: async (payload) => {
-          progressUpdates.push(payload);
-          await Ingestion.updateOne({ _id: ingestion._id }, {
-            $set: {
-              progress: {
-                processedFiles: payload.fileIndex ?? 0,
-                totalFiles: payload.totalFiles ?? req.files.length,
-                lastFile: payload.fileName || null,
-                lastDocs: payload.docs ?? 0,
-                totalDocs: payload.totalDocs ?? 0,
-                updatedAt: payload.timestamp ? new Date(payload.timestamp) : new Date(),
-              },
-            },
-          });
-        },
-      });
+    if (!brainRes.ok) {
+      const errorData = await brainRes.json().catch(() => ({}));
+      const err = new Error(errorData?.detail || `Brain API error: ${brainRes.statusText}`);
+      err.status = brainRes.status;
+      throw err;
     }
 
+    const result = await brainRes.json();
     const upsertedCount = result.upserted ?? 0;
+    const processedFiles = result.processedFiles ?? result.processed_files ?? req.files.length;
+    const totalFiles = result.totalFiles ?? result.total_files ?? req.files.length;
 
     await Course.updateOne({ _id: course._id }, {
       $set: { "stats.lastIngestAt": new Date() },
       $inc: { "stats.vectors": upsertedCount },
     });
     await Ingestion.updateOne({ _id: ingestion._id }, {
-      $set: { status: "completed", finishedAt: new Date(), upserted: upsertedCount, totalChunks: upsertedCount },
+      $set: {
+        status: "completed",
+        finishedAt: new Date(),
+        upserted: upsertedCount,
+        totalChunks: upsertedCount,
+        progress: {
+          processedFiles,
+          totalFiles,
+          lastFile: filePayload[filePayload.length - 1]?.originalname || null,
+          lastDocs: upsertedCount,
+          totalDocs: upsertedCount,
+          updatedAt: new Date(),
+        },
+      },
     });
     res.json({
       message: "Ingestion completed",
       result,
       forceRecreate,
-      progress: progressUpdates,
+      progress: [],
     });
   } catch (e) {
+    console.error("Ingestion failed via Brain:", e.message);
     await Ingestion.updateOne({ _id: ingestion._id }, {
       $set: { status: "failed", finishedAt: new Date(), error: e.message },
     });
-    res.status(500).json({ message: "Ingestion failed", error: e.message });
+    const statusCode = e?.status && e.status >= 400 && e.status < 500 ? e.status : 503;
+    res.status(statusCode).json({
+      message: "Ingestion failed",
+      error: e.message,
+    });
   }
 });
 
