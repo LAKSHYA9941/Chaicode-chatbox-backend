@@ -144,6 +144,10 @@ export const askQuestion = async (req, res) => {
     }
 
     const answer = brainData?.answer ?? "";
+    const sources = Array.isArray(brainData?.sources) ? brainData.sources.slice(0, 3) : [];
+    const gated = Boolean(brainData?.gated ?? brainData?.meta?.gated);
+    const confidence =
+      typeof brainData?.confidence === "number" ? brainData.confidence : null;
     const latencyMs = Date.now() - started;
 
     // fire-and-forget logging
@@ -157,6 +161,9 @@ export const askQuestion = async (req, res) => {
 
     res.json({
       ragAnswer: answer,
+      sources,
+      gated,
+      confidence,
       sessionId: clientSessionId,
       meta: { latencyMs, course: course.courseId },
       quota: req.rateLimit ?? null,
